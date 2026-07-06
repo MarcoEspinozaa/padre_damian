@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar o registrarse{% endblock %}
+
+{% block body %}
+<section class="grid-login">
+    <article class="card">
+        <h2>Crear cuenta</h2>
+        <p>Esta parte sirve para practicar validaciones, hash de contraseña y sesión.</p>
+
+        <form action="/registro" method="POST" class="formulario">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" name="nombre">
+
+            <label for="apellido">Apellido</label>
+            <input id="apellido" type="text" name="apellido">
+
+            <label for="email_registro">Correo</label>
+            <input id="email_registro" type="email" name="email">
+
+            <label for="contrasena_registro">Contraseña</label>
+            <input id="contrasena_registro" type="password" name="contrasena">
+
+            <label for="confirmar_contrasena">Confirmar contraseña</label>
+            <input id="confirmar_contrasena" type="password" name="confirmar_contrasena">
+
+            <button type="submit">Registrarme</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <h2>Iniciar sesión</h2>
+        <p>Acá revisamos si el usuario existe y si la contraseña coincide.</p>
+
+        <form action="/login" method="POST" class="formulario">
+            <label for="email_login">Correo</label>
+            <input id="email_login" type="email" name="email">
+
+            <label for="contrasena_login">Contraseña</label>
+            <input id="contrasena_login" type="password" name="contrasena">
+
+            <button type="submit">Entrar</button>
+        </form>
+    </article>
+</section>
+{% endblock %}

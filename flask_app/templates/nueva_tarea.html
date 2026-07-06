@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva tarea{% endblock %}
+
+{% block body %}
+<section class="card">
+    <h2>Crear tarea</h2>
+    <p>Este formulario manda los datos por POST hacia el controlador de tareas.</p>
+
+    <form action="/tareas/crear" method="POST" class="formulario">
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" name="titulo">
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion"></textarea>
+
+        <label for="fecha_entrega">Fecha de entrega</label>
+        <input id="fecha_entrega" type="date" name="fecha_entrega">
+
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En progreso">En progreso</option>
+            <option value="Terminada">Terminada</option>
+        </select>
+
+        <button type="submit">Guardar tarea</button>
+    </form>
+</section>
+{% endblock %}

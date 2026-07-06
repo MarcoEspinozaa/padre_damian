@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Ver tarea{% endblock %}
+
+{% block body %}
+<section class="card">
+    <h2>{{ tarea.titulo }}</h2>
+    <p><strong>Descripción:</strong> {{ tarea.descripcion }}</p>
+    <p><strong>Fecha de entrega:</strong> {{ tarea.fecha_entrega }}</p>
+    <p><strong>Estado:</strong> {{ tarea.estado }}</p>
+    <p><strong>Creador:</strong> {{ tarea.creador_nombre }}</p>
+
+    <div class="acciones">
+        <a href="/dashboard">Volver</a>
+
+        {% if session["usuario_id"] == tarea.usuario_id %}
+            <a href="/tareas/{{ tarea.id }}/editar">Editar</a>
+            <a href="/tareas/{{ tarea.id }}/borrar">Borrar</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

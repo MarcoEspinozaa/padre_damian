@@ -1,0 +1,117 @@
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fb;
+    color: #243447;
+    margin: 0;
+}
+
+.header {
+    background: #0f4c81;
+    color: #ffffff;
+    padding: 24px;
+}
+
+.menu {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.menu a,
+.acciones a,
+.boton-link {
+    color: #0f4c81;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+}
+
+.grid-login {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.formulario {
+    display: grid;
+    gap: 10px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select,
+.formulario button {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #c9d6e2;
+    font: inherit;
+}
+
+.formulario textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.formulario button {
+    background: #0f4c81;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.fila-entre {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.lista-tareas {
+    display: grid;
+    gap: 16px;
+}
+
+.tarea {
+    border: 1px solid #d7e3ee;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.acciones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.mensajes {
+    margin-bottom: 16px;
+}
+
+.mensaje {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 0 0 10px 0;
+}
+
+.registro,
+.login,
+.general,
+.tarea {
+    background: #fff1f1;
+    color: #7d1d1d;
+}

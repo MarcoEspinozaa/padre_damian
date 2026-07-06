@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<section class="card">
+    <h2>Hola, {{ session["nombre"] }}</h2>
+    <p>Este dashboard muestra todas las tareas registradas y permite ver el CRUD en acción.</p>
+</section>
+
+<section class="card">
+    <div class="fila-entre">
+        <h2>Listado de tareas</h2>
+        <a class="boton-link" href="/tareas/nueva">Crear nueva tarea</a>
+    </div>
+
+    {% if tareas %}
+        <div class="lista-tareas">
+            {% for tarea in tareas %}
+                <article class="tarea">
+                    <h3>{{ tarea.titulo }}</h3>
+                    <p><strong>Estado:</strong> {{ tarea.estado }}</p>
+                    <p><strong>Entrega:</strong> {{ tarea.fecha_entrega }}</p>
+                    <p><strong>Creador:</strong> {{ tarea.creador_nombre }}</p>
+
+                    <div class="acciones">
+                        <a href="/tareas/{{ tarea.id }}">Ver</a>
+
+                        {% if session["usuario_id"] == tarea.usuario_id %}
+                            <a href="/tareas/{{ tarea.id }}/editar">Editar</a>
+                            <a href="/tareas/{{ tarea.id }}/borrar">Borrar</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Todavía no hay tareas creadas. Ese también es un caso válido y la vista debe soportarlo.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Editar tarea{% endblock %}
+
+{% block body %}
+<section class="card">
+    <h2>Editar tarea</h2>
+    <p>Esta vista reutiliza la misma lógica del formulario, pero carga los datos actuales.</p>
+
+    <form action="/tareas/actualizar" method="POST" class="formulario">
+        <input type="hidden" name="id" value="{{ tarea.id }}">
+        <!-- Campo oculto:
+             el usuario no lo ve, pero el formulario lo envía igual.
+             Nos sirve para saber qué registro se va a actualizar. -->
+
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text" name="titulo" value="{{ tarea.titulo }}">
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion">{{ tarea.descripcion }}</textarea>
+
+        <label for="fecha_entrega">Fecha de entrega</label>
+        <input id="fecha_entrega" type="date" name="fecha_entrega" value="{{ tarea.fecha_entrega }}">
+
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+            <option value="Pendiente" {% if tarea.estado == "Pendiente" %}selected{% endif %}>Pendiente</option>
+            <option value="En progreso" {% if tarea.estado == "En progreso" %}selected{% endif %}>En progreso</option>
+            <option value="Terminada" {% if tarea.estado == "Terminada" %}selected{% endif %}>Terminada</option>
+        </select>
+
+        <button type="submit">Actualizar tarea</button>
+    </form>
+</section>
+{% endblock %}

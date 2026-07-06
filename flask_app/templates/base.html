@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Repaso Flask{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- url_for sirve para generar rutas correctas.
+         En este caso, le estamos diciendo:
+         "busca el archivo styles.css dentro de la carpeta static". -->
+</head>
+<body>
+    <header class="header">
+        <h1>Proyecto Modelo Flask CRUD</h1>
+
+        {% if session.get("usuario_id") %}
+            <nav class="menu">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/tareas/nueva">Nueva tarea</a>
+                <a href="/logout">Cerrar sesión</a>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main class="contenedor">
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <section class="mensajes">
+                    {% for categoria, mensaje in mensajes %}
+                        <p class="mensaje {{ categoria }}">{{ mensaje }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        <!-- Esta parte captura los mensajes flash que se mandaron desde Python.
+             Sirve para mostrar errores o avisos sin escribirlos directo en el HTML. -->
+
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>
